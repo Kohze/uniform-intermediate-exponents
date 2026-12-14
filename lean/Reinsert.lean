@@ -2,7 +2,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import Mathlib.Tactic.Linarith
 
-/- Finite comparison for the joint uniform spectrum manuscript, Lemma 2.
+/- Finite comparison for the joint uniform spectrum manuscript, Lemma 3.
    B lists the fixed entries, a is the moving entry. Order is immaterial.
    Time is their total. At a switch the moving value can only drop. -/
 

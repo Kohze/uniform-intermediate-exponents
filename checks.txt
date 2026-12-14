@@ -8,3 +8,8 @@ LP with separate coordinates: 835 trials. Minimum m histogram {0: 374, None: 173
 Boundary controls passed.
 Finite construction: 84 (k,m,z) cases, 23100 moving segments, 23016 joins.
 Sharp finite tuples of Corollary 10: 435 cases, k from 2 to 30.
+dimension 2 checked 117 distinct profiles
+dimension 3 checked 739 distinct profiles
+dimension 4 checked 4066 distinct profiles
+minimum count including infeasible {None: 4821, 0: 47, 1: 12, 2: 34, 3: 7, 4: 1}
+Exact vertex checks passed for 4922 profiles.

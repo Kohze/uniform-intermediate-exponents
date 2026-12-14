@@ -30,7 +30,12 @@ allowed = {"propext","Classical.choice","Quot.sound"}
 import hashlib
 with tempfile.TemporaryDirectory() as work:
     p = Path(work)
-    env = dict(os.environ,LEAN_PATH=str(p)+os.pathsep+paths,LEAN_NUM_THREADS="3")
+    # leanchecker uses Lean.findSysroot. Without LEAN_SYSROOT it invokes
+    # "lean --print-prefix" in the temp directory, outside the elan project.
+    # Pin its search root to the exact installation selected by Lake.
+    env = dict(os.environ, LEAN_PATH=str(p)+os.pathsep+paths, LEAN_NUM_THREADS="3",
+               LEAN_SYSROOT=str(tools.parent),
+               PATH=str(tools)+os.pathsep+os.environ.get("PATH", ""))
     def run(*cmd):
         print("Running",*cmd,flush=True)
         start = monotonic()

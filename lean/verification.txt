@@ -1,18 +1,18 @@
-﻿Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release) d13f23b723b8a846827a245b89c10fc7d3f11612
 3176297cfbf2b9f52210f1a9f5ca29f20054491bb7d7ebde381cebf793579f0a LocalCut.lean
 Running lean -j3 -DwarningAsError=true -o LocalCut.olean LocalCut.lean
 'LocalCut.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
-Completed in 8.4 seconds
+Completed in 8.9 seconds
 Axiom check passed for LocalCut.eliminate
-bdd0f9e4f45ac6e3de41a1776c0b205ae0fc45ca17639b8bc8ff16f333455f43 Reinsert.lean
+d8f96b304f2874a58562e6541f2b5e619f681f958170b213f44390bb549ecfcb Reinsert.lean
 Running lean -j3 -DwarningAsError=true -o Reinsert.olean Reinsert.lean
 'Reinsert.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-Completed in 9.3 seconds
+Completed in 8.8 seconds
 Axiom check passed for Reinsert.comparison
 Running leanchecker -v --fresh LocalCut
 replaying LocalCut with --fresh
-Completed in 155.9 seconds
+Completed in 151.9 seconds
 Running leanchecker -v --fresh Reinsert
 replaying Reinsert with --fresh
-Completed in 154.2 seconds
+Completed in 152.4 seconds
 Kernel replay passed.

@@ -11,7 +11,13 @@ For correspondence contact [Robin Gounder](mailto:robin@vaionex.com). Please cit
 
 ## Verify the downloads
 
-The release includes a named PDF and a ZIP containing the same PDF together with this repository. Compare each download's SHA-256 with the release asset `SHA256SUMS.txt`. Extract the ZIP and run `python verify.py` from its top-level folder. The manifest inside the ZIP covers the individual files, including the Lean sources and their recorded kernel replay log.
+The release includes a named PDF and a ZIP containing the same PDF together with the sources at the release tag. Compare each download's SHA-256 with the release asset `SHA256SUMS.txt`. Extract the ZIP and run `python verify.py` from its top-level folder. The manifest inside the ZIP covers the individual files, including the Lean sources and their recorded kernel replay log.
+
+### Replaying the original release
+
+The paper and the two Lean theorem statements are unchanged on `main`. The [first GitHub run](https://github.com/Kohze/uniform-intermediate-exponents/actions/runs/49348814479) compiled both declarations and then stopped when Lean's checker could not locate the toolchain outside the project. On `main`, the replay script sets the Lean installation directory explicitly. The source comment in `Reinsert.lean` now refers to Lemma 3. The witness program also computes prefix sums in one pass.
+
+To replay the **original v1.0.0 ZIP** without changing any file covered by its manifest, follow the Lean dependency setup below. From its `lean` directory use `lake env python replay.py --fresh` for the final command. This passes the project toolchain to the checker even when elan has no global default.
 
 With the GitHub CLI you can also verify GitHub's signed release attestation and compare the PDF against it. Run these commands from the extracted bundle root.
 
@@ -50,11 +56,14 @@ python -m pip install -r requirements.txt
 python check.py
 python check_local.py
 python check_trace.py
+python check_vertices.py
 ```
 
 The recorded output is in checks.txt. The three-dimensional grid appears twice because two implementations use it. It is the same grid. The linear programs are floating-point controls. The other finite tests use rational arithmetic. The trace simulation follows Proposition 9 and tests Corollary 10. None of these simulations proves convergence or supplies a formal proof of a spectrum theorem.
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs the Python suites and the two Lean checks in separate jobs on pushes to `main`. See [workflow runs](https://github.com/Kohze/uniform-intermediate-exponents/actions/workflows/verify.yml) for results by commit.
+
+The additional vertex test on `main` enumerates contact faces of the ordered simplex in dimensions 2 through 4 with integer determinants. It independently checks membership and the minimum count under the witness criterion on 4,922 distinct profiles. This test is absent from the original release ZIP.
 
 ## Lean
 

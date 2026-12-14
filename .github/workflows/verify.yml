@@ -24,6 +24,7 @@ jobs:
       - run: python check.py
       - run: python check_local.py
       - run: python check_trace.py
+      - run: python check_vertices.py
 
   lean:
     name: Replay LocalCut.eliminate and Reinsert.comparison

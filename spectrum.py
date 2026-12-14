@@ -9,7 +9,13 @@ def normalize(exponents):
 
 
 def image(x):
-    return tuple(sum(x[:j]) / (1 + x[j-1]) for j in range(1, len(x)+1))
+    """Compute every normalized prefix in one pass, including for integer input."""
+    total = F(0)
+    result = []
+    for value in x:
+        total += value
+        result.append(total / (1 + value))
+    return tuple(result)
 
 
 def witness(p, i):
@@ -48,7 +54,8 @@ def witness(p, i):
     S = [F(0)] + [max(F(0), L+(j-i)*t) for j in range(1, k)] + [F(1)]
     x = tuple(v-u for u, v in zip(S, S[1:]))
     assert x[0] >= 0 and list(x) == sorted(x) and sum(x) == 1
-    assert image(x)[i-1] == p[i] and all(a <= b for a, b in zip(image(x), p[1:]))
+    h = image(x)
+    assert h[i-1] == p[i] and all(a <= b for a, b in zip(h, p[1:]))
     return x
 
 
