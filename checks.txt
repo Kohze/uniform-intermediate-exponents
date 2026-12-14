@@ -1,0 +1,10 @@
+LP cross-check: 360 tuples, 1800 cuts, 187 feasible.
+Exact three-dimensional comparison: 1665 tuples.
+Boundary controls passed.
+Exact systems: 121 parameter values, including both endpoints.
+Rational convex grid: 5027 profiles, 1021 feasible.
+Exact three-dimensional comparison: 1665 tuples.
+LP with separate coordinates: 835 trials. Minimum m histogram {0: 374, None: 173, 2: 108, 1: 2, 3: 68, 4: 49, 5: 34, 6: 19, 7: 7, 8: 1}
+Boundary controls passed.
+Finite construction: 84 (k,m,z) cases, 23100 moving segments, 23016 joins.
+Sharp finite tuples of Corollary 10: 435 cases, k from 2 to 30.

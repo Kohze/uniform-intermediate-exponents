@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these programs or proofs."
+title: "The joint spectrum of uniform intermediate exponents"
+type: software
+authors: &authors
+  - family-names: Gounder
+    given-names: Robin
+    affiliation: Vaionex Corporation
+    email: robin@vaionex.com
+  - family-names: Schmidt
+    given-names: Samuel
+    affiliation: "Vaionex Corporation and Cornell University"
+version: 1.0.0
+repository-code: "https://github.com/Kohze/uniform-intermediate-exponents"
+url: "https://github.com/Kohze/uniform-intermediate-exponents/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "The joint spectrum of uniform intermediate exponents"
+  authors: *authors
+  year: 2026
+  notes: "Preprint dated 14 December 2026, version 1.0.0"
+  url: "https://github.com/Kohze/uniform-intermediate-exponents/releases/tag/v1.0.0"

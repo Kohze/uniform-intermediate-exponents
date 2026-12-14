@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\PP}{\dim_{\mathrm P}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\al}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sft}{\mathcal S}
+\newcommand{\ev}[2]{B(#1,#2)}
+\newcommand{\val}[2]{v_{#1}(#2)}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat\omega}
+\newcommand{\lh}{\widehat\lambda}
+\newcommand{\sort}{\operatorname{sort}}
+\newcommand{\bmin}{\underline{\nu}}
+\newcommand{\bmax}{\overline{\nu}}
+\hypersetup{pdftitle={The joint spectrum of uniform intermediate exponents},
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdfsubject={Diophantine approximation and parametric geometry of numbers},
+ pdfkeywords={uniform intermediate exponents, joint spectrum, Diophantine approximation, parametric geometry of numbers}}
+\title{The joint spectrum of uniform\\intermediate exponents}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+We determine the joint spectrum of the uniform intermediate exponents of a point in arbitrary dimension. After normalization, the conditions involve only consecutive triples and take linearly many arithmetic operations to check. We also determine exactly how many ordinary intermediate exponents can be infinite at a given uniform tuple. The proof compares a system of successive minima with the result of removing and reinserting its moving entry. We then construct systems realizing the required extrema. As an application we exhibit a one-parameter family for which every classical intermediate exponent is fixed and finite, yet the least uniform exponent after adjoining one coordinate varies over an interval.
+\end{abstract}
+
+\section{The local inequalities}
+
+How well can a single point be approximated uniformly by rational subspaces of each dimension? Marnat explicitly asked for the joint spectrum after Theorem 3.14 of his thesis \cite[p.~45]{Thesis}. We give a characterization by local inequalities, including the boundary at infinity.
+
+Let $k\ge1$, $d=k+1$ and $u=(1,y)/|(1,y)|$ with $y\in\R^k$ and $1,y_1,\ldots,y_k$ linearly independent over $\Q$. For $1\le j\le k$ let $\wh_{j-1}(y)$ be the supremum of the real $w$ for which, at every sufficiently large $X$, some rational $j$-dimensional vector subspace $V\subset\R^d$ satisfies
+\[
+ H(V)\le X,\qquad H(V)\dist(u,V)\le X^{-w}.
+\]
+Here $H$ is the Euclidean covolume of the integer lattice of $V$. Requiring only arbitrarily large $X$ gives $\omega_{j-1}$. In particular $\wh_0$ is the uniform simultaneous exponent and $\wh_{k-1}$ the uniform dual exponent.
+
+In dimension one the sole uniform exponent equals one. In what follows take $k\ge2$. For a candidate $(w_0,\ldots,w_{k-1})\in[0,\infty]^k$ write
+\[
+ p_0=0,\quad p_i=\frac1{1+w_{k-i}}\quad(1\le i\le k),\quad p_{k+1}=1,
+ \qquad d_i=p_i-p_{i-1}.
+\]
+Thus $1/(1+\infty)=0$. The reversal of indices puts the smallest partial sums first. Require
+\begin{equation}\label{convex}
+ 0\le d_1\le\cdots\le d_{k+1},\qquad p_k\ge\tfrac12 .
+\end{equation}
+For $1\le i\le k$ put $a=p_{i-1}$, $b=p_i$ and set
+\[
+ g_i=1-2a,\qquad H_i=(1-a)b-a,\qquad
+ c_i=\begin{cases}2-1/p_k&i=k-1,\\1&\text{otherwise}.\end{cases}
+\]
+Define the slacks
+\begin{equation}\label{slacks}
+ A_i=c_i(1-d_i)-b,\qquad
+ D_i=g_i d_{i+1}-H_i,\qquad
+ B_i=g_i(c_i-b)-c_i H_i .
+\end{equation}
+
+\begin{theorem}[Joint spectrum]\label{local}
+The tuple of uniform exponents is realizable if and only if \eqref{convex} holds and $A_i,D_i,B_i$ are nonnegative for every $i$. For a feasible candidate let
+\[
+ z=\max\{0\le i\le k:p_i=0\},\quad
+ m_*=\max\Big(\{0\}\cup\{z+1:z>0\}
+ \cup\{i-2:3\le i\le k,\ D_i B_i=0\}\Big).
+\]
+The possible numbers of infinite ordinary exponents are exactly $m_*,m_*+1,\ldots,k$. With $m$ such exponents they are precisely $\omega_{k-m},\ldots,\omega_{k-1}$, an empty list for $m=0$.
+\end{theorem}
+
+Each cut uses only $p_{i-1},p_i,p_{i+1}$, including the exceptional coefficient at $i=k-1$. Thus the decision and the list of possible counts take $O(k)$ arithmetic operations and comparisons. This is a count of operations, independent of the bit length of rational inputs. We leave the general mixed spectrum with prescribed finite values for the ordinary exponents open.
+
+\paragraph{Example.}
+Prescribe $(\wh_0,\wh_2)=(3/5,10)$. The precise interval for $\wh_1$ is $[9/4,5/2]$. In particular $8/3$ is excluded even though the normalized tuple $(1/11,3/11,5/8)$ is convex. Here $D_3=-1/88$. At the feasible upper endpoint $5/2$ at least one ordinary exponent is infinite. At the lower endpoint all three can be finite. Section~\ref{interval} gives the general three-dimensional formula.
+
+\paragraph{Relation to previous work.}
+The parametric geometry of numbers developed by Schmidt and Summerer and by Roy gives the model used here \cite{Roy1,Roy2}. Roy determined the spectrum of the ordinary intermediate tuple \cite[Theorems 2.2--2.3]{Roy2}. Convexity in \eqref{convex} already follows by taking upper limits of convex sequences of normalized prefix sums. German \cite{German,German2} gives chains of adjacent uniform bounds and strengthened endpoint inequalities. Marnat \cite[Theorems 1.3--1.5]{Marnat} determines the uniform endpoint pair and proves nonempty interior for the uniform tuple in higher dimension. His Proposition 4.1 gives a related forward comparison across changes of moving index. The main issue here is simultaneous sufficiency, including how to join the configurations at different cuts.
+
+Roy \cite[Theorem 1.2 and Corollary 7.2]{Topology} proves compactness, connectedness and approximation by self-similar systems. For general linear observables in ambient dimension at least four, semialgebraicity and closure under coordinatewise minima can fail \cite{Counter}. Our argument identifies an order condition that suffices in every dimension. Rivard-Cooke and Roy \cite{Best} study mixed pairs at a common index. Their Proposition 2.3 transfers Theorem~\ref{local}, in their conventions, to a number field and any one of its completions.
+
+\section{A geometric description}
+
+For $m\ge1$ put $\Delta_m=\{0\le x_1\le\cdots\le x_m,\ \sum_i x_i=1\}$. Write $S_i$ and $T_i$ for sums of the smallest and largest $i$ entries, respectively, starting with $S_0=T_0=0$. Define on $\Delta_k$
+\[
+ f_j(x)=\frac{T_j(x)}{S_{k+1-j}(x)},\qquad h_i(x)=\frac{S_i(x)}{1+x_i}
+ =\frac{1}{1+f_{k+1-i}(x)} .
+\]
+A positive numerator over zero gives infinity. The overlap of one entry in the numerator and denominator of $f_j$ is essential.
+
+\begin{theorem}\label{main}
+A tuple $(w_0,\ldots,w_{k-1})\in[0,\infty]^k$ occurs as the uniform exponents of one point if and only if it is the coordinatewise minimum of at most $k$ vectors
+$(f_1(x),\ldots,f_k(x))$, $x\in\Delta_k$, with at least one vector used.
+Equivalently, set $p_i=1/(1+w_{k-i})$. In the polytope
+\begin{equation}\label{lp}
+ x\in\Delta_k,\qquad S_j(x)\le p_j(1+x_j)\quad (1\le j\le k)
+\end{equation}
+each of the $k$ displayed inequalities must admit equality, possibly at different points. Every feasible tuple admits a realization with all ordinary exponents infinite.
+\end{theorem}
+
+Call the polytope in \eqref{lp} $K(p)$, and a point of $K(p)$ with equality at $i$ a witness for cut $i$. Different cuts may have different witnesses. The spectrum in the $p$ coordinates is compact by the continuous image of $(\Delta_k)^k$, allowing repetitions. Taking unions of witness sets gives closure under coordinatewise maximum of tuples $p$. Semialgebraicity follows directly from Theorem~\ref{local}.
+
+\section{Removing and reinserting a coordinate}
+
+For a unit vector $u$, let $L_i(q)$ denote the logarithm of the $i$th successive minimum with respect to $\Z^d$ of
+\[
+ C_u(q)=\{v\in\R^d: |v|\le1,\ |\langle v,u\rangle|\le e^{-q}\}.
+\]
+We use the following results in the conventions of \cite[Proposition 3.1, Definition 4.1 and Theorem 4.2]{Roy2}. Up to a bounded error $L$ agrees on a half-line with a continuous piecewise linear map $P$ with locally finite pieces. Its entries are nonnegative, nondecreasing in index and sum to $q$. On each linearity interval one entry increases at speed one and all others are constant. If the moving index switches from $i$ to $j>i$, all intervening entries, including the two endpoints, agree there. Conversely every such $d$-system arises up to bounded error. Properness, meaning $P_1(q)\to\infty$, corresponds to rational independence of the coordinates of $u$. Indeed a rational relation bounds the first minimum, and boundedness along a sequence supplies a fixed nonzero integer vector orthogonal to $u$ by finiteness. After scaling the line we may use the affine chart above. For $1\le i\le k$,
+\begin{equation}\label{roy}
+ \limsup_{q\to\infty}\frac{S_i(P(q))}{q}=\frac1{1+\wh_{k-i}(y)},\qquad
+ \liminf_{q\to\infty}\frac{S_i(P(q))}{q}=\frac1{1+\omega_{k-i}(y)}.
+\end{equation}
+
+Write $v\preceq w$ if the two lists have equal sum and $S_i(v)\ge S_i(w)$ for every $i$. Thus $w$ majorizes $v$. Sorting is in increasing order.
+
+\begin{lemma}[Comparison at a different time]\label{comparison}
+At an interior time $t$ of a linear piece, delete the moving entry of $P(t)$. Let the remaining list be $B=(b_1,\ldots,b_k)$ with sum $T$. Then for every $w\ge0$ with $T+w$ in the domain,
+\[
+                 P(T+w)\preceq\sort(B,w).
+\]
+\end{lemma}
+\begin{proof}
+On piece interiors write $a(q)$ for the value of the moving entry. The function $q-a(q)$ is constant on each piece and can only jump upwards. At an upward change of index the moving values agree. A downward change can only lower the moving value.
+
+Fix $i\le k$. The proposed lower bound for $S_i(P(q))$ is
+\[
+ R(q)=\min\{S_i(B),\,S_{i-1}(B)+q-T\},
+\]
+with equality at $q=t$. Its slope changes from one to zero at $q_*=T+b_i$. If $t<q_*$, then on $t<q<q_*$ away from switches
+\[
+ a(q)\le q-T<b_i=P_{i+1}(t)\le P_{i+1}(q).
+\]
+The first $i$ entries therefore gain at speed one. If $q_*<t$, then on $q_*<q<t$ we have
+$a(q)\ge q-T>b_i=P_i(t)\ge P_i(q)$, so their sum is constant. Thus equality holds between $t$ and $q_*$ wherever defined. Outside that interval use the slopes in $[0,1]$ of $S_i(P(q))$. This also covers $t=q_*$ and ties. Taking $q=T+w$ proves the claim.
+\end{proof}
+
+For $x\in\Delta_k$ define
+\[
+ I(x,v)=\sort((1-v)x_1,\ldots,(1-v)x_k,v),\qquad 0\le v\le1 .
+\]
+An increasing function for $\preceq$ means $F(u)\le F(v)$ when $u\preceq v$.
+
+\begin{theorem}\label{all}
+For every proper $d$-system $P$ there is a nonempty compact $E\subset\Delta_k$ such that simultaneously for all continuous increasing $F$ on $\Delta_d$,
+\begin{equation}\label{master}
+ \liminf_{q\to\infty}F(P(q)/q)=\min_{x\in E,\ 0\le v\le1} F(I(x,v)).
+\end{equation}
+Conversely, for every such $E$ there is a proper system satisfying \eqref{master}, with all ordinary intermediate exponents infinite.
+\end{theorem}
+\begin{proof}
+Take $E$ to be the cluster set of $B/T$ from Lemma~\ref{comparison} at interior times tending to infinity. Properness gives $T\ge kP_1(t)\to\infty$. Each cluster point of $P(q)/q$ is an insertion of this kind by passage to a subsequence and approximation by interior times. This gives the lower bound. Conversely, choose times realizing $x$ and take $w=Tv/(1-v)$ for $v<1$. The comparison at $T+w\to\infty$ gives the upper bound. Continuity covers $v=1$.
+
+For realization choose positive $x^{(n)}\in\Delta_k$ with cluster set $E$, by concatenating finer finite nets and perturbing toward the barycenter. Choose scales $c_n$ so that
+$c_{n+1}x^{(n+1)}_1\ge(n+2)c_n$. In one step write $B=c_n x^{(n)}$ and $D=c_{n+1}x^{(n+1)}$. Start with an extra entry below $b_1$ and move it upwards through $B$ to $D_k$, sorting continuously. Then raise $b_k,b_{k-1},\ldots,b_2$ in that order to $D_{k-1},D_{k-2},\ldots,D_1$. This leaves the list $(b_1,D)$, the start of the next step. For $k=1$ the second operation is empty. Time is always the sum of the entries. Upward switches occur at ties and all switches between successive raising operations are downward. The smallest entry tends to infinity.
+
+During the first operation the normalized extra entry runs from a value tending to zero to a value tending to one. Hence all insertions over $E$ occur as limits. In a transition with $j$ new entries already in place, $1\le j<k$, deletion of the moving entry leaves
+\begin{equation}\label{hybrid}
+ (b_1,\ldots,b_{k-j},D_{k-j+1},\ldots,D_k).
+\end{equation}
+Along any convergent subsequence of the next lists $x^{(n+1)}\to x$, its normalization tends to $x$ with the smallest $k-j$ entries set to zero and the rest rescaled to sum one. This majorizes $x$ by the largest partial sums. Insertion with the same $v$ preserves majorization, since a largest partial sum is the larger of the sums obtained by including or omitting the new entry. No transition can lower the right hand side of \eqref{master}. Finally at the first operation's endpoint, $S_k(P(q))/q=c_n/(c_n+D_k)\to0$. Apply \eqref{roy}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{all} to $F=-S_i$. Inserting $w$ into $x$ before normalizing gives
+\[
+ S_i\big(\sort(x,w)/(1+w)\big)
+ =\frac{\min(S_i(x),S_{i-1}(x)+w)}{1+w}.
+\]
+The maximum occurs at $w=x_i$ and equals $h_i(x)$. By \eqref{roy} we obtain $p_i=\max_E h_i$. Retain one maximizer per index. Conversely take this finite set for $E$ in the construction. Clearing the positive denominators gives \eqref{lp}.
+\end{proof}
+
+\section{From witnesses to consecutive triples}\label{interval}
+
+We first prove the uniform part of Theorem~\ref{local}. For the refinement on ordinary exponents we will need to know how many initial zeros each witness must have.
+
+\begin{lemma}\label{scalar}
+Assume \eqref{convex}. At cut $i$ abbreviate $(g_i,H_i,c_i)$ by $(g,H,c)$, and put $a=p_{i-1}$, $b=p_i$. There is a scalar $v$ satisfying
+\begin{equation}\label{v}
+ d_i\le v\le d_{i+1},\qquad v\le b,\qquad
+ b\le c(1-v),\qquad H\le gv
+\end{equation}
+if and only if $A_i,D_i,B_i\ge0$. In the feasible case, at $i=k$ one can require $v=1-p_k$. If $a>0$, one can choose $v<b$ whenever $i<k$. For $a>0$ the last inequality can be made strict if and only if $D_i,B_i>0$, with the same choices at the other bounds.
+\end{lemma}
+\begin{proof}
+Here $b<1$, $0\le c\le1$, $d_i\le b$, $d_{i+1}\le1-b$ and $gb-H=a(1-b)\ge0$. If $g>0$ choose $v=\max(d_i,H/g)$. This works exactly when $d_i$ and $H/g$ both meet the upper bounds, which gives the three slacks. If $g\le0$, then $b\ge a\ge1/2$ and $gv\ge gb>H$ throughout the interval of differences. Both $D_i$ and $B_i$ are positive, the latter by
+$B_i=c(g-H)-gb$ with $g-H=(1-a)(1-b)>0$ and $c>0$ when $A_i\ge0$. Take $v=d_i$. At $i=k$, the bound $b\le1-v$ is automatic and one can always use $d_{k+1}=1-p_k$. When $a>0$ and $i<k$, our choices give $v<b$. Strictness at $H$ follows by slightly increasing $H$ when both indicated slacks are positive, using $gb>H$ and $c>0$. Conversely, strictness implies positive slacks by the same calculation.
+\end{proof}
+
+\begin{lemma}\label{witness}
+For a feasible tuple and $0\le m<k$, suppose $p_{m+1}>0$. Every cut has a witness with $x_{m+1}>0$ if and only if
+\begin{equation}\label{strict}
+                 D_i>0,\quad B_i>0\qquad(m+3\le i\le k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of the uniform criterion and Lemma~\ref{witness}]
+Take a witness $x$ for cut $i$ and put $v=x_i/(1+x_i)$. Then
+\[
+ S_i(x)=\frac{b}{1-v},\qquad S_{i-1}(x)=\frac{b-v}{1-v}.
+\]
+The graph $j\mapsto h_j(x)$, extended by $h_0=0$ and $h_{k+1}=1$, has consecutive differences satisfying
+\[
+ h_i(x)-h_{i-1}(x)\le v\le h_{i+1}(x)-h_i(x).
+\]
+The first inequality uses $x_{i-1}\le x_i$ and the second uses $(x_{i+1}-x_i)(1-S_i)\ge0$, with equality on the outside boundary at each end. Thus $d_i\le v\le d_{i+1}$. These contacts imply convexity, and $p_k\ge1/2$ follows from $x_k\le1$. For $i>1$,
+\begin{equation}\label{prev}
+        S_{i-1}\le \frac{a}{1-a}
+\end{equation}
+because $x_{i-1}\le S_{i-1}$ and $h_{i-1}\le a$. This is $H\le gv$, valid also at $i=1$ where $v=b$. For $i=k-1$, $S_{k-1}=1-x_k\le2-1/p_k$, proving the exceptional bound in \eqref{v}. At all other cuts $b\le1-v$ is automatic. This proves necessity in the uniform assertion. If $i\ge m+3$ and $x_{m+1}>0$, then $x_{i-1}<S_{i-1}$, so \eqref{prev} is strict. Lemma~\ref{scalar} gives \eqref{strict}.
+
+Conversely choose $v_i$ at every cut by Lemma~\ref{scalar}. They are nondecreasing. To obtain the refinement, use strict $H_i<g_iv_i$ at the cuts in \eqref{strict}, and take $v_i<p_i$ whenever $p_{i-1}>0$ and $i<k$. At $i=k$ this last strict inequality also holds when $p_{k-1}>0$, since then $A_{k-1}\ge0$ forces $p_k>1/2$.
+
+For cut $i$ set $v=v_i$, $t=v/(1-v)$ and prescribe the prefix sums
+\begin{equation}\label{packed}
+ S_0=0,\qquad S_j=\frac{(b+(j-i)v)_+}{1-v}\quad (1\le j<k),
+ \qquad S_k=1.
+\end{equation}
+The line $b+(j-i)v$ lies below every $p_j$ by convexity, including the endpoints $0,k+1$. We have $v\le\min(b,1-b)\le1/2$, so $t\le1$ and the line bound at $k+1$ gives $S_{k-1}\le1-t$ even after taking a positive part. Thus successive differences in \eqref{packed} give an ordered probability vector, with $x_j=\min(t,S_j)$ for $j<k$ and $x_k\ge t$. Since $b\ge v$ and $v_k=1-p_k$, we have $x_i=t$ and $h_i=b$.
+
+Whenever $j<k$ and $x_j=t$, the line bound gives $h_j\le p_j$. The only other nonzero possibility is a partially filled entry with $j<i$ and $x_j=S_j<t$. In that case
+\[
+ S_j\le\frac{p_{j+1}-v}{1-v}
+ \le\frac{p_{j+1}-v_{j+1}}{1-v_{j+1}}\le\frac{p_j}{1-p_j}.
+\]
+The first comparison is the line bound at $j+1$, the second uses $v\ge v_{j+1}$ and the last uses \eqref{v} at $j+1$. This gives $h_j\le p_j$. When $i<k$, the final cut follows from
+\[
+ S_{k-1}\le\frac{p_{k-1}}{1-v}
+ \le\frac{p_{k-1}}{1-v_{k-1}}\le 2-1/p_k .
+\]
+Thus all cuts have witnesses. Theorem~\ref{main} proves uniform sufficiency.
+
+For the refinement first consider $p_i>0$. If $i\le m+1$ then $x_i>0$ at the contact. Otherwise $S_{i-1}>0$ since $p_{i-1}>0$ and $v_i<p_i$. If the first positive entry is $x_j$ with $j>m+1$, then $j<i$ and the preceding chain for $S_j$ is strict at its last step by \eqref{strict}. The same chain applies when $x_j=S_j=t$. Thus $h_j<p_j$. Move a sufficiently small positive amount from $x_j$ equally to entries $m+1,\ldots,j-1$. Order is preserved and all affected cuts have slack before the change, since $p_{m+1}>0$. The contact at $i$ is untouched. Finally if $p_i=0$ any witness in $K(p)$ gives equality there, so use a witness at $m+1$. This proves Lemma~\ref{witness}.
+\end{proof}
+
+For $k=2$ the vector $x=(a,1-a)$ gives $f_1=1-a$, $f_2=1/a$. The same largest $a$ minimizes both, recovering Jarník's identity. For $k=3$ there is an interval of possible middle exponents.
+
+\begin{corollary}\label{three}
+Write $(\wh_0,\wh_1,\wh_2)=(\alpha,\beta,1/z)$, with $1/0=\infty$. The complete conditions are
+\begin{align*}
+ &1/3\le\alpha\le1,\qquad 0\le z\le1/3,\qquad
+ A:=\max(0,1-2\alpha)\le z,\qquad \alpha\le 1-2z,\\
+ &\frac{1-z}{1-\alpha}\ \le\ \beta\ \le\
+ \min\left\{\frac{1-A}{1-\alpha},\frac{1-z}{2z}\right\}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+On $x=(a,b,c)$ the exponents are $c,(1-a)/(1-c),1/a$. Thus $c\ge\alpha$ and $a\le z$, with equality somewhere in each case. At $c=\alpha$ one needs $a\ge A$, and at $a=z$ one needs $c\le1-2z$. These observations give all bounds. Conversely take
+\[
+ (A,1-A-\alpha,\alpha),\qquad (z,z,1-2z).
+\]
+Their middle values are the upper candidates. The sorted triple $(z,1-z-\alpha,\alpha)$ gives the lower candidate. On the segment from this last point to the first, $c=\alpha$ and the middle value varies over the required interval. Add the appropriate point to the two witnesses. For $\alpha=1$ only $(0,0,1)$ is needed.
+\end{proof}
+
+For the example in Section 1, $(\alpha,\beta,1/z)=(3/5,8/3,10)$ passes both the adjacent tests of \cite{German} and the endpoint splits of \cite[Theorem 3]{German2}. In particular the latter give $\beta\ge 1/(1-\alpha)-1/2=2$ and $\beta\ge 2(1-z)/(1+z)=18/11$. The upper bound from Corollary~\ref{three} is $5/2$. These comparisons concern the stated inequalities and do not assert independence from every possible consequence of earlier methods.
+
+\section{Finite ordinary exponents at the same time}\label{finite}
+
+\begin{proposition}\label{buffer}
+Suppose every $x$ of a nonempty compact $E\subset\Delta_k$ has $x_1\ge\delta>0$. Let
+\[
+ e=(\delta,\ldots,\delta,1-(k-1)\delta),\qquad
+ \rho>\delta^{-1},\qquad \rho\ge\delta^{-2}.
+\]
+There is a proper system satisfying \eqref{master} for $E$ and
+\begin{equation}\label{ordinary}
+ \omega_{j-1}=\rho\,\frac{T_j(e)}{S_{k+1-j}(e)}
+ =\begin{cases}
+ \rho(1-(k-1)\delta),& j=1,\\
+ \rho(1-(k-j)\delta)/((k+1-j)\delta),& 2\le j\le k .
+ \end{cases}
+ \qquad(1\le j\le k).
+\end{equation}
+For finite $E$ one can take a self-similar system. A feasible uniform tuple admits a realization with all ordinary exponents finite if and only if every equality in \eqref{lp} has a witness with $x_1>0$.
+\end{proposition}
+\begin{proof}
+The vector $e$ majorizes each $x\in E$. Use lists $x^{(n)}$ from $E\cup\{e\}$ visiting a sequence with cluster set $E$ and interspersed pairs $e,e$. Use the construction of Theorem~\ref{all} with $c_{n+1}/c_n=\rho$. Each sweep covers all insertions between the smallest and largest fixed entries. These suffice for any increasing $F$. For inserted $w$ below the smallest entry, every smallest proper partial sum of the normalized list is nondecreasing in $w$. Above the largest entry each is nonincreasing. Restricting to this central interval preserves the minimum.
+
+Put $x=x^{(n)}$, $y=x^{(n+1)}$. The normalized list in \eqref{hybrid} majorizes $y$. For a prefix of length $i\le k-j$ its normalized sum is at most $1/(\rho\delta)\le\delta$, since the denominator after division by $c_n$ is at least $\rho\delta$. For longer prefixes, the complementary tail consists of the new entries alone and normalization divides their sum by at most $\rho$ in the same units. This proves \eqref{master}.
+
+Between consecutive drops from $m+1$ to $m$ for $m=d-j$, the ratio $S_m(P(q))/q$ first increases and then decreases, so its minimum is at an endpoint. Indeed the ratio is nondecreasing during motion in the first $m$ positions and nonincreasing during motion in the last $j$. Within the sweep the index only increases, and the subsequent drops visit every cut, including the drop to position one at the next sweep. At a drop from $m+1$ to $m$ the ratio of the top sum to the bottom sum is exactly
+\[
+ \rho\,T_j(y)/S_m(x)\le \rho\,T_j(e)/S_m(e).
+\]
+The bound is attained infinitely often by the pairs $e,e$. Equation~\eqref{roy} gives \eqref{ordinary}. For finite $E$ cycle the lists periodically, beginning with the scaled final extra entry from the preceding cycle. For the last assertion choose one positive witness per equality and take their smallest first entry for $\delta$. Conversely if $\omega_{k-1}<\infty$, \eqref{roy} bounds $P_1(q)/q$ away from zero eventually. Every limit of the normalized deleted lists then has positive smallest entry.
+\end{proof}
+
+This qualification has content even when all uniform exponents are finite. The feasible triple $(1/2,2,5)$ forces $a=0$ at any witness with $c=1/2$, because $(1-a)/(1-c)\ge2$. Every realization therefore has $\omega_2=\infty$. The triple $(1/2,8/5,5)$ has a common positive witness for all three cuts, $(1/5,3/10,1/2)$ and admits finite ordinary exponents.
+
+\section{Prescribing exactly which ordinary exponents are infinite}\label{ordinarypattern}
+
+\begin{proposition}\label{pattern}
+Suppose $p$ is feasible and $1\le m<k$. Exactly $m$ ordinary exponents can be infinite if and only if $p_m>0$ and every cut has a witness with $x_{m+1}>0$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{roy}, infinity means that the corresponding normalized prefix sum has lower limit zero. Such indices form an initial segment in prefix order. For exactly $m$ of them, $P_{m+1}(q)/q$ is bounded below by a positive constant eventually. Removing one entry and renormalizing preserves this lower bound on coordinate $m+1$ of the remaining list. Thus the deletion cluster set supplies the required witnesses. Also the moving index must cross from $\le m$ to $>m$ infinitely often. Otherwise either the largest entry eventually stops growing or the first entry does, contrary to properness. At each such switch $P_m=P_{m+1}$, so $p_m>0$.
+
+For sufficiency let $z$ be the number of initial zero $p_i$, so $0\le z<m$. Fix one witness per cut with $x_{m+1}>0$. Each has some number $l$ of initial zeros with $z\le l\le m$, since $h_z=0$ when $z>0$. We have $p_{k-1}>0$ and $p_k>1/2$. Choose $\eta>0$ smaller than every positive entry among these finitely many witnesses and so small that
+\begin{equation}\label{small}
+ 2k\eta<\min_{z<i<k}p_i,\qquad
+ (2-2k\eta)^{-1}<p_k,\qquad k\eta<1/2 .
+\end{equation}
+For $z\le l\le m$ use the auxiliary lists
+\[
+ e_l=(\underbrace{0,\ldots,0}_{l},
+       \underbrace{\eta,\ldots,\eta}_{k-l-1},1-(k-l-1)\eta).
+\]
+They belong to $K(p)$ by \eqref{small}. Fix a constant $R>k^2/\eta$. The constant stays fixed even for the longest portions of the construction.
+
+\paragraph{One step.}
+A state consists of sorted fixed entries $B=(b_1,\ldots,b_k)$ and a designated moving entry $a$, all positive and at most a scale $c$. The actual system is the sorted list, and its time is its sum. A target $Y$ with $l$ initial zeros is one of the chosen witnesses or an $e_l$. Put $D=RcY$. Increase $a$ through the sorted list up to $D_k$. Then move $b_k,b_{k-1},\ldots,b_{l+2}$ successively to $D_{k-1},D_{k-2},\ldots,D_{l+1}$. These moves are possible since $D_{l+1}>c$. The second part is empty when $l=k-1$. At scale $Rc$ the remaining old entries are precisely $b_1,\ldots,b_{l+1}$. Ordinarily we designate $b_{l+1}$ as moving next, giving
+\begin{equation}\label{state}
+  a'=b_{l+1},\qquad B'=(b_1,\ldots,b_l,D_{l+1},\ldots,D_k).
+\end{equation}
+On certain steps with target $e_z$ we designate $b_1$ instead, giving
+\begin{equation}\label{special}
+  a'=b_1,\qquad B'=(b_2,\ldots,b_{z+1},D_{z+1},\ldots,D_k).
+\end{equation}
+For $z=0$ the two rules agree. All changes to old entries are downward changes of moving index, allowing ties. The initial increase in each step passes through equalities when the index increases. The moving entry at the beginning of a step is at most the largest fixed entry since it comes from the preceding scale. Thus these rules define a system on a half-line. One may start at scale $1$ with $b_i=i/(k+1)$ and $a=b_1/2$.
+
+\paragraph{Order of the steps.}
+In round $n$ visit each witness $Y$ once. For a witness with $l$ zeros use, in order,
+\[
+ \underbrace{e_l,\ldots,e_l}_{n\ {\rm steps}},\quad Y,\quad e_z .
+\]
+Finally in that round use $n+1$ steps with target $e_m$ followed by $e_z$. Only this last step of the round uses \eqref{special}. In the first $n$ steps of a visit, the first $l$ fixed entries remain unchanged while the scale grows by $R^n$. Thus after the step targeting $Y$ the normalized fixed list tends to $Y$ as $n$ increases. In the first linear piece of the following step this is exactly the list after deletion. Consequently every chosen witness occurs in the deletion cluster set.
+
+\paragraph{Growth and lower limits.}
+The first $z$ fixed entries are unchanged except at \eqref{special}. At the end of the repeated $e_m$ steps even $b_{z+1}/c$ tends to zero since $z+1\le m$. Hence $b_z/c\to0$ throughout the construction when $z>0$. Properness requires a separate check in unnormalized units. Immediately before each repeated $e_m$ portion the preceding $e_z$ step has supplied $b_{z+1}$ at least $\eta$ times the then current scale. This entry is held fixed and enters the last slot of the first $z$ fixed entries at \eqref{special}. Each such update shifts those $z$ entries by one. After $z$ updates none of their earlier values remain. Thus $b_1\to\infty$ when $z>0$. When $z=0$, a full $e_0$ step sets the least fixed entry equal to $\eta$ times the new scale, and the least fixed entry never decreases. In either case the extra entry also tends to infinity because it is an old fixed entry from the preceding step.
+
+After each step at new scale $c'$ the fixed entry $b'_{m+1}$ is at least $\eta c'$. If $l<m$, the whole sorted state has its $(m+1)$st entry at least $\eta c'$ since at most $m$ old entries remain. If $l=m$, that entry is the old $b_{m+1}\ge\eta c'/R$ after initialization. Throughout the next step all sorted entries are nondecreasing and the total is at most $(k+1)Rc'$. Thus $P_{m+1}/q\ge\eta/((k+1)R^2)$ throughout that step. At the end of the repeated $e_m$ steps the first $m$ fixed entries divided by scale tend to zero, while the largest is at least half the scale. Hence $\liminf S_m(P(q))/q=0$.
+
+\paragraph{No excess in the uniform tuple.}
+It remains to show that all normalized deleted lists have their cluster points in $K(p)$. During a first increase following a step targeting $e_l$, the fixed list has its last entry at least $c/2$ and all earlier ones at most $\eta c$. The same bounds hold in units of $Rc$ during the descending part of a step targeting $e_l$, since $1/R<\eta$. In both cases the first $z$ fixed entries are negligible after normalization. The sum of the first $k-1$ normalized entries is at most $2k\eta$, so \eqref{small} suffices. A first increase after a step targeting a witness was already accounted for.
+
+During a descending part targeting a witness $Y$ with $l$ zeros the deleted list is
+\[
+            (b_1,\ldots,b_t,RcY_{t+1},\ldots,RcY_k),
+              \qquad l+1\le t\le k-1 .
+\]
+The first $l$ entries have sum at most $lcR^{-n}$ by the preceding repetitions. Its sum lies between $Rc/k$ and $Rc$, since $Y_k\ge1/k$ and $S_t(Y)\ge\eta>k/R$. For $l<i\le t$ the normalized prefix is at most $k^2/R<\eta\le S_i(Y)$. For $i>t$ use the complementary tail and the upper bound on the sum. Every limiting list therefore majorizes $Y$ and belongs to $K(p)$, since $h_i=S_i/(1+S_i-S_{i-1})$ is nondecreasing in each prefix argument. The deletion formula now gives exactly the desired uniform tuple.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{local}]
+For $1\le m<k$ combine Proposition~\ref{pattern} and Lemma~\ref{witness}. The first condition is $m>z$. The second excludes precisely the tight indices $i>m+2$ among $D_i,B_i$. For $m=0$ use Proposition~\ref{buffer} and the same lemma, with $p_1>0$. The case $m=k$ follows from Theorem~\ref{main}. This is the stated formula for $m_*$.
+\end{proof}
+
+\begin{corollary}\label{forced}
+Among tuples of finite uniform exponents, the possible values of $m_*$ are precisely $0,\ldots,k-2$. In particular two ordinary exponents can always remain finite, and every other ordinary exponent can be forced to be infinite.
+\end{corollary}
+\begin{proof}
+For finite tuples $z=0$, so $m_*\le k-2$. Fix $0\le m\le k-2$, put $t=1/(k-m)$ and use two lists in Theorem~\ref{main}. Take $x$ with $m$ zeros followed by $k-m$ copies of $t$, and $e=(\delta,\ldots,\delta,1-(k-1)\delta)$ with $\delta>0$ sufficiently small. Take $p_i=\max(h_i(x),h_i(e))$. The second list makes all $p_i$ positive, while $p_k=1/(1+t)$ and $p_{m+1}=t/(1+t)$ because $t<1$. Both lists are positive in position $m+1$. Thus $m$ infinities suffice by Proposition~\ref{pattern} or, when $m=0$, Proposition~\ref{buffer}.
+
+For any witness $y$ at cut $k$, $y_k=t$, so
+\[
+ t=1-(k-m-1)t\le S_{m+1}(y)
+ \le p_{m+1}(1+y_{m+1})\le t .
+\]
+This forces $y_{m+1}=t$ and $S_m(y)=0$. Every deletion cluster set contains such a witness. Along the associated times the smallest $m$ entries of the whole system have sum at most the sum of the smallest $m$ undeleted entries, giving lower limit zero after normalization. Thus $m$ infinities are necessary as well.
+\end{proof}
+
+\section{Adjoining free coordinates}\label{extension}
+
+For $v\in\R^m$ write $\|v\|$ for the maximum distance of its coordinates to the nearest integers. Using positive integer denominators $q$, write $\lambda(v)$ for the supremum of $s\ge0$ such that $\|qv\|\le q^{-s}$ infinitely often, and $\lh(v)$ for the supremum using $\|qv\|\le X^{-s}$ for some $1\le q\le X$ at every sufficiently large $X$. Set
+\[
+ b_r(y)=\inf_{z\in\R^r}\lh(y,z),\qquad
+ N_y(X,s)=1+\#\{1\le q\le X:\|qy\|\le X^{-s}\}.
+\]
+Denote the lower and upper limits of $\log N_y(X,s)/\log X$ by $\bmin_y(s),\bmax_y(s)$.
+
+\begin{theorem}\label{extensionthm}
+Let $E$ be any nonempty compact set satisfying \eqref{master} for a system representing $y$, for instance the deletion cluster set. For $s\ge0$ and integers $r\ge1$ we have
+\begin{align}
+ \bmin_y(s)&=\min_{x\in E}\sum_{i=1}^k (x_i-s)_+,\label{lowercount}\\
+ \bmax_y(s)&=\max\left(0,1-ks,\max_{1\le j\le k}
+ \left\{(1+s)\frac{\omega_{j-1}}{1+\omega_{j-1}}-js\right\}\right),\label{uppercount}\\
+ b_r(y)&=\min_{x\in E} G_r(x),\qquad
+ G_r(x)=\max_{1\le j\le k}\frac{T_j(x)}{r+j}.\label{br}
+\end{align}
+The infimum is attained almost everywhere in $z$. The corresponding minimum of $\lambda(y,z)$ is the unique root of $\bmax_y(s)=rs$, also attained almost everywhere. In \eqref{uppercount} use $1$ for $\infty/(1+\infty)$.
+\end{theorem}
+
+\begin{proof}
+We detail the link between counting and successive minima. For $s>0$ the symmetric cylinder
+\[
+ |q|\le X,\qquad |qy-p|_\infty\le X^{-s}
+\]
+contains exactly $2N_y(X,s)-1$ integer points for large $X$. It lies between constant multiples of $X^{-s} C_u(t)^\circ$ with $t=(1+s)\log X$, where the circle denotes the polar. Indeed the latter body is comparable to the convex hull of a ball of radius $X^{-s}$ and a segment of length $2X$ along $u$. This follows by polarity of the intersection defining $C_u$. The fixed shear from the $q$-axis to $(1,y)$ changes constants only. The logarithms of the cylinder minima are $s\log X-P_{d+1-i}(t)+O(1)$. For clarity, opposite minima of a symmetric body and its polar have product at least one by integral pairings and dimension. Their total product is bounded in fixed dimension by Minkowski's second theorem, since the product of polar volumes is bounded below by the inscribed ellipsoid comparison.
+
+For a symmetric convex body $K$ with minima $\lambda_i$, the number of lattice points is comparable in fixed dimension to $\prod_i\max(1,\lambda_i^{-1})$. For the lower bound sum independent short vectors with integer coefficients of magnitude at most $1/(d\lambda_i)$. For the upper bound restrict to the span of the points of $K$, of dimension $m$. The lattice generated by $m$ independent points has a fundamental parallelepiped contained in $mK$ within the span. Translate this parallelepiped by the points in each coset separately and sum over cosets. The index cancels, leaving a constant times sectional volume divided by the full section lattice's covolume. Minkowski's second theorem in the section gives the bound, with the zero-dimensional case immediate. Hence
+\begin{equation}\label{count}
+ \frac{\log N_y(X,s)}{\log X}
+ =\sum_{i=1}^{d}\left((1+s)\frac{P_i(t)}t-s\right)_++o(1).
+\end{equation}
+At $s=0$ the formula holds directly. On $\Delta_d$ the right hand function equals $\max_{0\le j\le d}((1+s)T_j-js)$, which is increasing for majorization. Taking the upper limit commutes with this finite maximum, giving \eqref{uppercount} by \eqref{roy}. For the lower limit use Theorem~\ref{all}. Inserting $w$ into $x$ and normalizing, the minimum occurs at $w=s$. Up to that value the inserted term vanishes and all others are nonincreasing. Above it use the identity $\sum h_i^+=\sum h_i+\sum(-h_i)_+$ for the summands before taking positive parts. Their sum is constant and each deficit is nondecreasing. This gives \eqref{lowercount}.
+
+Each count exponent is continuous, nonincreasing and equals one at zero. Its difference from $rs$ has a unique positive root. Below the lower-limit root there are eventually more than $(\lceil X^s\rceil)^r$ returns including zero. Pigeonhole their $qz\bmod1$ in a grid of this size. Differencing gives a nonzero denominator at most $X$ with joint error at most $2X^{-s}$. Above the root there are arbitrarily large heights where the Haar measure of a successful extension is at most $2^r X^{-rs}N_y(X,s)\to0$. Use a summable subsequence and rational $s$ to get the matching almost-everywhere bound. This proves the assertion for $\lh$.
+
+For the upper-limit root the same pigeonhole argument works along unbounded heights. The denominators must tend to infinity by independence. Above that root use a slightly smaller exponent still above the root at dyadic heights to absorb fixed factors. The successful measures then have a summable power bound. This proves the ordinary statement. Finally $\sum_i(x_i-s)_+=\max_j(T_j(x)-js)$ including $j=0$. Its crossing with $rs$ occurs at $G_r(x)$, proving \eqref{br}.
+\end{proof}
+
+The ordinary minimum lies in the setting of Zhang's work on affine subspaces \cite{Zhang}. The uniform statement uses the order of the operations in \eqref{lowercount}. Individual lower limits of the largest partial sums do not suffice in general.
+
+\begin{corollary}\label{fixedrange}
+Fix a feasible uniform tuple and let $K_i$ be the face of $K(p)$ with equality at cut $i$. The exact range of $b_r$ over all its realizations is
+\[
+ \left[\min_{x\in K(p)}G_r(x),\
+        \min_{1\le i\le k}\ \max_{x\in K_i}G_r(x)\right].
+\]
+Both endpoints can be computed by linear programming.
+\end{corollary}
+\begin{proof}
+A deletion cluster set lies in $K(p)$ and meets every $K_i$, giving both bounds. Choose a maximizer on each face. These witnesses realize the upper endpoint by Theorem~\ref{all}. Join a minimizer on $K(p)$ by a segment to any chosen witness. Adding a point on that segment preserves every contact and realizes each intermediate value by continuity. For the lower endpoint minimize a common upper bound on the $k$ linear forms in $G_r$. For each face maximize the forms separately and take their maximum.
+\end{proof}
+
+\begin{corollary}\label{sharp}
+For a prescribed $h=\lh(y)\in[1/k,1]$ the exact range of $b_r(y)$ is
+\begin{equation}\label{range}
+ \left[\max\left\{\frac1{k+r},\frac h{r+1}\right\},
+       \ \max_{1\le j\le k}\frac{\min(jh,1)}{r+j}\right].
+\end{equation}
+\end{corollary}
+\begin{proof}
+The terms $j=k,1$ give the lower bound since $\min_E x_k=h$. Take a witness with $x_k=h$ for the upper bound. For $k\ge2$ the vector with its other entries equal to $(1-h)/(k-1)$ attains the lower bound as a singleton $E$. Its partial sums $T_j$ are affine in $j$, so the maximum occurs at an endpoint. Filling the largest entries successively with $h$ until the unit mass is exhausted attains the upper bound. The segment joining the two has largest entry $h$ throughout. Continuity and Theorem~\ref{all} give all intermediate values. The case $k=1$ is immediate.
+\end{proof}
+
+For $k=2$ both ends agree. For $k>2$ and $h>(r+1)/(k+r)$, the universal lower bound $h/(r+1)$ strictly improves the expression $(h+k-2)/((k-1)(k+r-1))$ in \cite[Theorem 4.3]{Sch}. That theorem assumes $h>(r+1)/k$ in our notation. The bound here exceeds the Dirichlet value throughout the larger range just specified. Almost every extension preserves rational independence.
+
+\begin{theorem}\label{slice}
+For $k=3$ impose all six conditions
+\[
+ (\omega_0,\omega_1,\omega_2)=(35,147,343),\qquad
+ (\wh_0,\wh_1,\wh_2)=(3/7,3/2,5).
+\]
+The exact range of $b_1(y)$ is $[4/15,2/7]$.
+\end{theorem}
+\begin{proof}
+For $x=(a,b,c)$ one has $G_1=\max(1/4,(1-a)/3,c/2)$. Every witness has $a\le1/5$, proving the lower bound. At a witness with $c=3/7$ we have $a\ge1/7$, giving the upper bound. For $1/7\le t\le1/5$ take
+\[
+ E_t=\left\{(1,3,3)/7,\ (1,1,3)/5,\ (t,1/2-t,1/2)\right\}.
+\]
+The first vector minimizes $c$ and $(1-a)/(1-c)$, and the second maximizes $a$. The three values of $G_1$ are $2/7,3/10,(1-t)/3$. Apply Proposition~\ref{buffer} with $\delta=1/7$, $\rho=49$. Formula~\eqref{ordinary} gives precisely the three stated ordinary exponents for every $t$. Varying $t$ gives the interval.
+\end{proof}
+
+\paragraph{Scope.}
+Theorem~\ref{slice} concerns the smallest possible exponent after adding a coordinate. It leaves open the full set of larger uniform values for a given base. Theorem~\ref{local} gives a finite decision procedure for the uniform tuple. It provides no decision procedure for arbitrary simultaneous prescriptions of the ordinary tuple.
+
+\paragraph{Code and verification.}
+The \href{https://github.com/Kohze/uniform-intermediate-exponents/releases/tag/v1.0.0}{versioned supplement} \cite{code} contains the exact membership test, independent computational checks, the Lean files and their kernel replay log. The appendix specifies which parts of the proof were formalized.
+
+\paragraph{AI disclosure.}
+OpenAI models, including Codex, helped develop and check the proofs, formalize two lemmas in Lean and draft the manuscript.
+
+\medskip
+\section*{Appendix. Scope of the Lean check}
+
+Using Lean~4 \cite{Lean} and Mathlib \cite{mathlib}, the file \texttt{Reinsert.lean} checks a finite form of the comparison in Lemma~\ref{comparison}. Here is the precise link. For a finite list $B$ of fixed entries, total $q$ and threshold $s$, write
+\[
+ D_s(B,q)=\sum_{b\in B}(b-s)_++\left(q-\sum_{b\in B}b-s\right)_+ .
+\]
+A state consists of this list and a moving entry $a$. A finite trace allows increasing $a$, permuting the list, and exchanging $a$ with a list entry $b\le a$. Each finite portion of a system is such a trace by local finiteness. At an upward index switch the exchanged entries agree. If the starting and ending lists are $B,D$ and their respective total times are $q_0,q_1$, the checked theorem \texttt{Reinsert.comparison} gives, for every real $s$,
+\[
+ D_s(D,q_1)\le D_s(B,q_1),\qquad D_s(B,q_0)\le D_s(D,q_0).
+\]
+The two directions compare an actual endpoint with extrapolation from the other endpoint. For any list $v$ of length $d$,
+\[
+ T_j(v)=\min_{s\in\R}\left(js+\sum_i(v_i-s)_+\right)\qquad(1\le j<d).
+\]
+Indeed the expression bounds the sum of any $j$ entries and equality holds at the $j$th largest. This identity turns the checked inequalities into majorization at either end. A second file, \texttt{LocalCut.lean}, verifies the scalar elimination in Lemma~\ref{scalar}. With $d=d_i$, $u=d_{i+1}$ it proves under $b<1$, $0\le c\le1$, $d\le\min(b,u)$, $u\le1-b$, $g\le0\Rightarrow 2b\ge1$ and $H\le gb$ that
+\[
+ \big(\exists v\in[d,u]: v\le b,\ b\le c(1-v),\ H\le gv\big)
+ \iff b\le c(1-d),\ H\le gu,\ cH\le g(c-b).
+\]
+The checks leave the interpretation of traces, the partial sum identity, the specialization to the exponents, the strict cases, the limiting arguments and the spectrum theorems to the written proofs.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Lean} L. de Moura and S. Ullrich. \emph{The Lean 4 theorem prover and programming language}. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{CADE 28} (2021), 625--635.
+\bibitem{German} O. N. German. \emph{How to split Dyson's transference inequality with the help of Wolfgang Schmidt's parametric geometry of numbers}. \href{https://arxiv.org/abs/1105.1554}{arXiv:1105.1554}.
+\bibitem{German2} O. N. German. \emph{Intermediate Diophantine exponents and parametric geometry of numbers}. \href{https://arxiv.org/abs/1106.2353}{arXiv:1106.2353}.
+\bibitem{code} R. Gounder and S. Schmidt. \emph{The joint spectrum of uniform intermediate exponents}. Source, programs and verification logs, v1.0.0 (2026). \url{https://github.com/Kohze/uniform-intermediate-exponents/releases/tag/v1.0.0}.
+\bibitem{Thesis} A. Marnat. \emph{Sur le spectre des exposants d'approximation diophantienne classiques et pondérés}. \href{https://publication-theses.unistra.fr/public/theses_doctorat/2015/MARNAT_ANTOINE_2015_ED269.pdf\#page=54}{PhD thesis}, Université de Strasbourg (2015).
+\bibitem{Marnat} A. Marnat. \emph{About Jarník's-type relation in higher dimension}. \href{https://doi.org/10.5802/aif.3154}{Ann. Inst. Fourier 68} (2018), 131--150.
+\bibitem{mathlib} The mathlib Community. \emph{The Lean mathematical library}. \href{https://doi.org/10.1145/3372885.3373824}{Proceedings of CPP 2020}, ACM (2020), 367--381.
+\bibitem{Counter} M. Rivard-Cooke and D. Roy. \emph{Counter-examples in parametric geometry of numbers}. \href{https://arxiv.org/abs/1912.06483}{arXiv:1912.06483}.
+\bibitem{Best} M. Rivard-Cooke and D. Roy. \emph{Best versus uniform Diophantine approximation}. \href{https://doi.org/10.4064/aa250407-3-2}{Acta Arithmetica}, online 2 December 2026. \href{https://arxiv.org/abs/2504.03106}{arXiv:2504.03106}.
+\bibitem{Roy1} D. Roy. \emph{On Schmidt and Summerer parametric geometry of numbers}. \href{https://annals.math.princeton.edu/2015/182-2/p09}{Ann. of Math. 182} (2015), 739--786.
+\bibitem{Roy2} D. Roy. \emph{Spectrum of the exponents of best rational approximation}. \href{https://arxiv.org/abs/1410.1007}{arXiv:1410.1007}.
+\bibitem{Topology} D. Roy. \emph{On the topology of Diophantine approximation spectra}. \href{https://arxiv.org/abs/1610.06005}{arXiv:1610.06005}.
+\bibitem{Sch} J. Schleischitz. \emph{Going-up theorems for simultaneous Diophantine approximation}. \href{https://nyjm.albany.edu/j/2021/27-33v.pdf}{New York J. Math. 27} (2021), 848--880.
+\bibitem{Zhang} Y. Zhang. \emph{Diophantine exponents of affine subspaces. The simultaneous approximation case}. \href{https://arxiv.org/abs/0809.0176}{arXiv:0809.0176}.
+\end{thebibliography}
+\end{document}
